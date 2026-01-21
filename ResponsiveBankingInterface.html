@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Responsive Banking Interface</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f6f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .bank-container {
+            max-width: 500px;
+            margin: 50px auto;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .balance {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            font-size: 16px;
+        }
+
+        button {
+            flex: 1;
+            padding: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            color: white;
+            border-radius: 5px;
+        }
+
+        .deposit {
+            background-color: #4CAF50;
+        }
+
+        .withdraw {
+            background-color: #f44336;
+        }
+
+        .message {
+            text-align: center;
+            font-weight: bold;
+        }
+
+        @media (max-width: 480px) {
+            .bank-container {
+                margin: 20px;
+            }
+            .actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="bank-container">
+    <h2 style="text-align:center;">Bank Account</h2>
+
+    <div class="balance">
+        <span>Current Balance:</span>
+        <span>₹ <span id="balance">1000</span></span>
+    </div>
+
+    <input type="number" id="amount" placeholder="Enter amount">
+
+    <div class="actions">
+        <button class="deposit" onclick="deposit()">Deposit</button>
+        <button class="withdraw" onclick="withdraw()">Withdraw</button>
+    </div>
+
+    <div class="message" id="message"></div>
+</div>
+
+<script>
+    let balance = 1000;
+
+    function deposit() {
+        const amount = parseFloat(document.getElementById("amount").value);
+        const message = document.getElementById("message");
+
+        if (isNaN(amount) || amount <= 0) {
+            message.style.color = "red";
+            message.textContent = "Please enter a valid deposit amount.";
+            return;
+        }
+
+        balance += amount;
+        updateBalance();
+        message.style.color = "green";
+        message.textContent = "Amount deposited successfully.";
+    }
+
+    function withdraw() {
+        const amount = parseFloat(document.getElementById("amount").value);
+        const message = document.getElementById("message");
+
+        if (isNaN(amount) || amount <= 0) {
+            message.style.color = "red";
+            message.textContent = "Please enter a valid withdrawal amount.";
+            return;
+        }
+
+        if (amount > balance) {
+            message.style.color = "red";
+            message.textContent = "Insufficient balance.";
+            return;
+        }
+
+        balance -= amount;
+        updateBalance();
+        message.style.color = "green";
+        message.textContent = "Amount withdrawn successfully.";
+    }
+
+    function updateBalance() {
+        document.getElementById("balance").textContent = balance;
+        document.getElementById("amount").value = "";
+    }
+</script>
+
+</body>
+</html>
